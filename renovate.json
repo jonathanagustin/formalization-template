@@ -1,0 +1,43 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    "helpers:pinGitHubActionDigests",
+    ":dependencyDashboard"
+  ],
+  "schedule": [
+    "before 9am on monday"
+  ],
+  "automerge": false,
+  "packageRules": [
+    {
+      "description": "Group GitHub Actions digest updates into one weekly pull request.",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "groupName": "github-actions",
+      "automerge": false
+    },
+    {
+      "description": "The Lean toolchain and Lake manifest pin the verified environment. Changing them invalidates the Palomar preflight, so list updates on the dependency dashboard only.",
+      "matchFileNames": [
+        "lean-toolchain",
+        "**/lean-toolchain",
+        "lake-manifest.json",
+        "**/lake-manifest.json",
+        "lakefile.toml",
+        "**/lakefile.toml"
+      ],
+      "dependencyDashboardApproval": true,
+      "automerge": false
+    },
+    {
+      "description": "The PalomarSubmission workflow ref must stay equal to the pipeline_commit input. List updates on the dependency dashboard only, and change both by hand.",
+      "matchPackageNames": [
+        "PalomarRegistry/PalomarSubmission"
+      ],
+      "dependencyDashboardApproval": true,
+      "automerge": false
+    }
+  ]
+}

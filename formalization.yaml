@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+# Palomar metadata stub, format v0.4. Replace every <PLACEHOLDER>.
+# Requirements: https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md#3-write-formalizationyaml
+
+version: "v0.4"
+
+# The formalization itself. Palomar requires name, description, authors,
+# responsible_maintainers and license. Authors and maintainers are people only.
+project:
+  name: "<PROJECT NAME, AT MOST 300 CHARACTERS>"
+  # The public registry abstract: the mathematical content and principal results.
+  description: >-
+    <CONCISE ABSTRACT OF THE MATHEMATICAL CONTENT AND PRINCIPAL RESULTS>
+  authors: ["Jonathan Agustin"]
+  responsible_maintainers: ["Jonathan Agustin"]
+  # Must equal the SPDX identifier detected from the root LICENSE file.
+  license: "Apache-2.0"
+
+# What was formalized. Each entry needs a title and a relationship:
+# formalizes | adapts | independently-proves | background | other.
+# Source-based: at least one relationship is formalizes, adapts or independently-proves.
+# Original: one entry has type "original-proof" with relationship "other", and every
+# other entry is background or other. Type, if given: paper | book | web discussion |
+# folklore | original-proof | other.
+sources:
+  - title: "<PAPER OR SOURCE TITLE>"
+    authors: ["<SOURCE AUTHOR>"]
+    type: "paper"
+    id: "<DOI, ARXIV ID OR OTHER STABLE IDENTIFIER>"
+    location: "https://doi.org/10.5281/zenodo.<DOI ID>"
+    relationship: "formalizes"
+    note: "<OPTIONAL DETAIL>"
+
+# Earlier or parallel Lean formalizations, if known. Relationship:
+# builds-on | adapts | independent | supersedes | other. Delete if none.
+related_formalizations:
+  - id: "<URL OR PALOMAR ENTRY OF THE RELATED FORMALIZATION>"
+    relationship: "<RELATIONSHIP>"
+    note: "<HOW THIS WORK RELATES TO IT>"
+
+# The mathematics, not the use of Lean. arXiv: 1 to 8 codes (required by Palomar).
+# MSC2020: up to 8 codes.
+classification:
+  arxiv: ["<ARXIV CATEGORY>"]
+  msc2020: ["<MSC2020 CODE>"]
+
+# Scope and known gaps. Count only unresolved sorries in the proof development,
+# not the deliberate placeholder in Challenge.lean.
+status:
+  scope: "<WHAT IS PROVED, AND WHAT IS LEFT OPEN>"
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "placeholder_statement"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+# How the formalization was produced. Record every material automated method
+# honestly. method: manual | copilot | agent | autonomous | other.
+automation:
+  methods:
+    - method: "<METHOD>"
+      models: ["<MODEL>"]
+      notes: "<WHAT THIS METHOD DID>"
+  notes: "<OVERALL ACCOUNT OF THE PRODUCTION PROCESS AND HUMAN DIRECTION>"
+
+# Known gaps and divergences from the sources: generalizations, weakened
+# hypotheses, renamed statements. Write "None known" only after checking.
+fidelity:
+  divergences: "<DIVERGENCES FROM THE SOURCES, OR NONE KNOWN>"
+
+# Review completed before submission, not the Palomar review.
+# For example: unchecked | agent-reviewed | self-assessed | author-verified.
+review:
+  status: "<REVIEW STATUS>"
+  notes: "<BASIS FOR THE REVIEW STATUS>"
+
+# How the source statements map to the Lean declarations.
+alignment:
+  statements:
+    - source: "<SOURCE THEOREM OR SECTION>"
+      lean: "placeholder_statement"
+      module: "Solution"
+      status: "proved"
+      statement: "<INFORMAL STATEMENT>"
