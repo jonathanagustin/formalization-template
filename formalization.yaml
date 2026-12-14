@@ -1,0 +1,43 @@
+version: "v0.4"
+
+project:
+  name: "<PROJECT NAME>"
+  description: >-
+    <SHORT DESCRIPTION OF THE FORMALIZED RESULT>
+  authors: ["Jonathan Agustin"]
+  responsible_maintainers: ["Jonathan Agustin"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["<ARXIV CATEGORY>"]
+  msc2020: ["<MSC CODE>"]
+
+sources:
+  - title: "<PAPER TITLE>"
+    type: "paper"
+    authors: ["Jonathan Agustin"]
+    location: "https://doi.org/10.5281/zenodo.<DOI ID>"
+    relationship: "formalizes"
+
+status:
+  scope: "<SCOPE OF THE RESULT>"
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      notes: "<HOW AUTOMATION WAS USED>"
+  notes: "<NOTES ON AUTOMATION>"
+
+review:
+  status: "<REVIEW STATUS>"
+  notes: "<REVIEW NOTES>"
+
+alignment:
+  statements:
+    - lean: "placeholder_statement"
+      module: "Solution"
+      status: "proved"
+      statement: "<INFORMAL STATEMENT>"
